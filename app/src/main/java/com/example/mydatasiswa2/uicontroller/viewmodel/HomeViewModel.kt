@@ -25,6 +25,9 @@ class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : View
         loadSiswa()
     }
 
+    /**
+     * Function to load Siswa data via coroutines
+     */
     fun loadSiswa() {
         viewModelScope.launch {
             listSiswa = StatusUiSiswa.Loading
