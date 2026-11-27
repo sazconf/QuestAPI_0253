@@ -14,6 +14,9 @@ fun DataSiswaApp(navController: NavHostController = rememberNavController(), mod
     HostNavigasi(navController = navController)
 }
 
+/**
+ * Manages the navigation graph for the Data Siswa app.
+ */
 @Composable
 fun HostNavigasi(
     navController: NavHostController,
