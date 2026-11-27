@@ -7,6 +7,9 @@ import okhttp3.MediaType.Companion.toMediaType
 import retrofit2.Retrofit
 
 interface ContainerApp {
+    /**
+     * Dependency injection for RepositoryDataSiswa
+     */
     val repositoryDataSiswa: RepositoryDataSiswa
 }
 
