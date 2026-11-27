@@ -1,5 +1,11 @@
 package com.example.mydatasiswa2.modeldata
 
+import kotlinx.serialization.Serializable
+
+@Serializable
 data class DataSiswa(
-    val dummy: String = ""
+    val id: Int,
+    val nama: String,
+    val alamat: String,
+    val telpon: String
 )
