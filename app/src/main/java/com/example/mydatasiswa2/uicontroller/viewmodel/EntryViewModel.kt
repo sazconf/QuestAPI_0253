@@ -24,7 +24,9 @@ class EntryViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : Vie
             UIStateSiswa(detailsSiswa = detailsSiswa, isEntryValid = validasiInput(detailsSiswa))
     }
 
-    /* Fungsi untuk menyimpan data yang di-entry */
+    /**
+     * Suspending function to add a new Siswa to the backend
+     */
     suspend fun addSiswa() {
         if (validasiInput()) {
             val sip: Response<Void> = repositoryDataSiswa.postDataSiswa(uiStateSiswa.detailsSiswa.toDataSiswa())
