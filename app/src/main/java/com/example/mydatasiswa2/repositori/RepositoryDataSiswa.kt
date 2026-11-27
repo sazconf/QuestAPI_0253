@@ -4,7 +4,9 @@ import com.example.mydatasiswa2.apiservice.ServiceApiSiswa
 import com.example.mydatasiswa2.modeldata.DataSiswa
 
 interface RepositoryDataSiswa {
+    /** Fetch all Siswa data */
     suspend fun getDataSiswa(): List<DataSiswa>
+    /** Insert a new Siswa */
     suspend fun postDataSiswa(dataSiswa: DataSiswa): retrofit2.Response<Void>
 }
 
