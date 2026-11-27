@@ -6,6 +6,9 @@ import retrofit2.http.GET
 import retrofit2.http.POST
 
 interface ServiceApiSiswa {
+    /**
+     * Endpoint to fetch the list of Siswa.
+     */
     @GET("bacaTeman.php")
     suspend fun getSiswa(): List<DataSiswa>
 
