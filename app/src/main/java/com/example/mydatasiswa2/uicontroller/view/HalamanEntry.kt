@@ -25,11 +25,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.mydatasiswa2.R
+import com.example.mydatasiswa2.modeldata.DetailSiswa
+import com.example.mydatasiswa2.modeldata.UIStateSiswa
 import com.example.mydatasiswa2.uicontroller.route.DestinasiEntry
-import com.example.mydatasiswa2.uicontroller.viewmodel.DetailsSiswa
 import com.example.mydatasiswa2.uicontroller.viewmodel.EntryViewModel
 import com.example.mydatasiswa2.uicontroller.viewmodel.PenyediaViewModel
-import com.example.mydatasiswa2.uicontroller.viewmodel.UIStateSiswa
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -72,7 +72,7 @@ fun EntrySiswaScreen(
 @Composable
 fun EntrySiswaBody(
     uiStateSiswa: UIStateSiswa,
-    onSiswaValueChange: (DetailsSiswa) -> Unit,
+    onSiswaValueChange: (DetailSiswa) -> Unit,
     onSaveClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -81,7 +81,7 @@ fun EntrySiswaBody(
         modifier = modifier.padding(dimensionResource(id = R.dimen.padding_medium))
     ) {
         FormTambahSiswa(
-            detailsSiswa = uiStateSiswa.detailsSiswa,
+            detailSiswa = uiStateSiswa.detailSiswa,
             onValueChange = onSiswaValueChange,
             modifier = Modifier.fillMaxWidth()
         )
@@ -98,34 +98,34 @@ fun EntrySiswaBody(
 
 @Composable
 fun FormTambahSiswa(
-    detailsSiswa: DetailsSiswa,
+    detailSiswa: DetailSiswa,
     modifier: Modifier = Modifier,
-    onValueChange: (DetailsSiswa) -> Unit = {},
+    onValueChange: (DetailSiswa) -> Unit = {},
     enabled: Boolean = true
-){
+) {
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(dimensionResource(id = R.dimen.padding_medium))
-    ){
+    ) {
         OutlinedTextField(
-            value = detailsSiswa.nama,
-            onValueChange = {onValueChange(detailsSiswa.copy(nama=it)) },
+            value = detailSiswa.nama,
+            onValueChange = { onValueChange(detailSiswa.copy(nama = it)) },
             label = { Text(stringResource(R.string.nama)) },
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             singleLine = true
         )
         OutlinedTextField(
-            value = detailsSiswa.alamat,
-            onValueChange = {onValueChange(detailsSiswa.copy(alamat=it))},
+            value = detailSiswa.alamat,
+            onValueChange = { onValueChange(detailSiswa.copy(alamat = it)) },
             label = { Text(stringResource(R.string.alamat)) },
             modifier = Modifier.fillMaxWidth(),
             enabled = enabled,
             singleLine = true
         )
         OutlinedTextField(
-            value = detailsSiswa.telpon,
-            onValueChange = {onValueChange(detailsSiswa.copy(telpon = it))},
+            value = detailSiswa.telpon,
+            onValueChange = { onValueChange(detailSiswa.copy(telpon = it)) },
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
             label = { Text(text = stringResource(R.string.telpon)) },
             modifier = Modifier.fillMaxWidth(),
