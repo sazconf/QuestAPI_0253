@@ -8,8 +8,11 @@ interface RepositoryDataSiswa {
     suspend fun getDataSiswa(): List<DataSiswa>
     /** Insert a new Siswa */
     suspend fun postDataSiswa(dataSiswa: DataSiswa): retrofit2.Response<Void>
+    /** Fetch a single Siswa by ID */
     suspend fun getSatuSiswa(id: Int): DataSiswa
+    /** Update an existing Siswa by ID */
     suspend fun editSatuSiswa(id: Int, dataSiswa: DataSiswa): retrofit2.Response<Void>
+    /** Delete an existing Siswa by ID */
     suspend fun hapusSatuSiswa(id: Int): retrofit2.Response<Void>
 }
 
