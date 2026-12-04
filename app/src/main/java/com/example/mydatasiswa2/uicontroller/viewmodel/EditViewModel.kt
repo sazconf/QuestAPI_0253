@@ -15,6 +15,9 @@ import com.example.mydatasiswa2.uicontroller.route.DestinasiEdit
 import kotlinx.coroutines.launch
 import retrofit2.Response
 
+/**
+ * ViewModel for loading, validating, and updating an existing Siswa record.
+ */
 class EditViewModel(
     savedStateHandle: SavedStateHandle,
     private val repositoryDataSiswa: RepositoryDataSiswa
@@ -35,6 +38,9 @@ class EditViewModel(
         }
     }
 
+    /**
+     * Updates the form UI state and re-evaluates input validity.
+     */
     fun updateUiState(detailSiswa: DetailSiswa) {
         uiStateSiswa =
             UIStateSiswa(detailSiswa = detailSiswa, isEntryValid = validasiInput(detailSiswa))
@@ -46,6 +52,9 @@ class EditViewModel(
         }
     }
 
+    /**
+     * Submits the edited Siswa data to the backend repository.
+     */
     suspend fun editSatuSiswa() {
         if (validasiInput(uiStateSiswa.detailSiswa)) {
             try {

@@ -14,12 +14,18 @@ import retrofit2.HttpException
 import retrofit2.Response
 import java.io.IOException
 
+/**
+ * Represents the UI state for the Siswa detail screen.
+ */
 sealed interface StatusUIDetail {
     data class Success(val satusiswa: DataSiswa) : StatusUIDetail
     object Error : StatusUIDetail
     object Loading : StatusUIDetail
 }
 
+/**
+ * ViewModel for loading and deleting a single Siswa record.
+ */
 class DetailViewModel(
     savedStateHandle: SavedStateHandle,
     private val repositoryDataSiswa: RepositoryDataSiswa
@@ -32,6 +38,9 @@ class DetailViewModel(
         getSatuSiswa()
     }
 
+    /**
+     * Fetches the detail of the selected Siswa from the repository.
+     */
     fun getSatuSiswa() {
         viewModelScope.launch {
             statusUIDetail = StatusUIDetail.Loading
@@ -47,6 +56,9 @@ class DetailViewModel(
         }
     }
 
+    /**
+     * Deletes the currently selected Siswa from the backend.
+     */
     suspend fun hapusSatuSiswa() {
         try {
             val resp: Response<Void> = repositoryDataSiswa.hapusSatuSiswa(idSiswa)
